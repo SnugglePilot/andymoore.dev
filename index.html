@@ -69,10 +69,6 @@
       flex: none; width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover;
       border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -14px rgb(0 0 0 / 0.45);
     }
-    div.headshot {
-      display: grid; place-items: center; background: var(--line);
-      font-size: 3rem; font-weight: 600; color: var(--muted);
-    }
     .lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--muted); max-width: 38rem; }
     @media (max-width: 40rem) { header.hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 2.5rem; } .headshot { width: 7.5rem; height: 7.5rem; } }
 
@@ -147,8 +143,8 @@
       <div class="id"><a class="home" href="#top">Andy Moore</a><span class="loc">Cascadia <span class="flag" aria-label="Canada">🇨🇦</span></span></div>
       <ul>
         <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#cv">CV</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -157,8 +153,7 @@
 
   <main id="top">
     <header class="hero wrap">
-      <!-- TODO: replace with <img class="headshot" src="images/headshot.jpg" alt="Andy Moore"> -->
-      <div class="headshot" role="img" aria-label="Andy Moore">AM</div>
+      <img class="headshot" src="images/headshot.jpg" alt="Andy Moore, smiling, in a grey flat cap and orange jacket">
       <p class="lede">Software engineer and serial founder. Games, VR, Social Infrastructure, and lately, thinking hard about Brain-Computer Interfaces.</p>
     </header>
 
@@ -170,38 +165,6 @@
           <p>In 2008 I co-founded Radial Games, which is still going today. We were one of two companies to lead the VR launch in 2016, with <em>Fantastic Contraption</em> as a pack-in title on the HTC Vive. After that I was CEO at the Museum of Other Realities, then CTO at absurd:joy, where I co-invented the social co-working app Tangle. Sony Interactive Entertainment acqui-hired that team, and I spent the next few years leading R&amp;D teams there.</p>
           <p>These days I'm running Prosocial Design, a lab for healthier social spaces, and tinkering on a pile of side projects.</p>
           <p>Once I accidentally slipped on a banana peel and became a commercial flight instructor.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="wrap">
-        <h2>Personal projects</h2>
-        <div class="grid">
-          <a class="card" href="https://westernharlot.com">
-            <img src="images/westernharlot.jpg" alt="A grey Subaru Crosstrek parked in fresh snow beneath evergreen-covered mountains" loading="lazy">
-            <div class="body"><h3>The Western Harlot</h3><p>I'm slowly turning into a car guy?</p><span class="url">westernharlot.com</span></div>
-          </a>
-          <a class="card" href="https://decay.radialgames.com">
-            <div class="ph" aria-hidden="true">Decay</div>
-            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://terns.radialgames.com">
-            <img src="images/terns.jpg" alt="Terns 2 title screen with three ornate pilot portraits: The Tern, The Shrike, and The Owl" loading="lazy">
-            <div class="body"><h3>Terns 2</h3><p>[WIP] A steampunk aviation auto-battler.</p><span class="url">terns.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://bugbowl.radialgames.com">
-            <img src="images/bugbowl.jpg" alt="SnuggleBugs! title screen with a level-select row over a jungle bowl" loading="lazy">
-            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A bug-dropping match 3.</p><span class="url">bugbowl.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://tot.radialgames.com">
-            <img src="images/tot.jpg" alt="ToT: how well do your friends know you? A party game for 2 to 16 players" loading="lazy">
-            <div class="body"><h3>ToT</h3><p>[WIP] A party game that runs on your phone.</p><span class="url">tot.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://bc.radialgames.com">
-            <img src="images/bc.jpg" alt="Rendered aerial view of a river winding through a mountain valley in BC at sunset" loading="lazy">
-            <div class="body"><h3>BC Backroads</h3><p>[WIP] 1:1 Reconstruction of BC Backroads.</p><span class="url">bc.radialgames.com</span></div>
-          </a>
         </div>
       </div>
     </section>
@@ -229,6 +192,38 @@
           <a class="card" href="https://prosocial.design">
             <img src="images/prosocial.jpg" alt="Prosocial Design Inc.: technology can bring out the best in us" loading="lazy">
             <div class="body"><h3>Prosocial Design</h3><p>A design lab for healthier social spaces.</p><span class="url">prosocial.design</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Personal projects</h2>
+        <div class="grid">
+          <a class="card" href="https://westernharlot.com">
+            <img src="images/westernharlot.jpg" alt="A grey Subaru Crosstrek parked in fresh snow beneath evergreen-covered mountains" loading="lazy">
+            <div class="body"><h3>The Western Harlot</h3><p>I'm slowly turning into a car guy?</p><span class="url">westernharlot.com</span></div>
+          </a>
+          <a class="card" href="https://decay.radialgames.com">
+            <div class="ph" aria-hidden="true">Decay</div>
+            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://terns.radialgames.com">
+            <img src="images/terns.jpg" alt="Terns 2 title screen with three ornate pilot portraits: The Tern, The Shrike, and The Owl" loading="lazy">
+            <div class="body"><h3>Terns 2</h3><p>[WIP] A steampunk aviation auto-battler.</p><span class="url">terns.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://bugbowl.radialgames.com">
+            <img src="images/bugbowl.jpg" alt="SnuggleBugs! title screen with a level-select row over a jungle bowl" loading="lazy">
+            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A match-3 made with family over the holidays.</p><span class="url">bugbowl.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://tot.radialgames.com">
+            <img src="images/tot.jpg" alt="ToT: how well do your friends know you? A party game for 2 to 16 players" loading="lazy">
+            <div class="body"><h3>ToT</h3><p>[WIP] A party game that runs on your phone.</p><span class="url">tot.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://bc.radialgames.com">
+            <img src="images/bc.jpg" alt="Rendered aerial view of a river winding through a mountain valley in BC at sunset" loading="lazy">
+            <div class="body"><h3>BC Backroads</h3><p>[WIP] 1:1 Reconstruction of BC Backroads.</p><span class="url">bc.radialgames.com</span></div>
           </a>
         </div>
       </div>
