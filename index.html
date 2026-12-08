@@ -109,7 +109,7 @@
     .card .url { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.6rem; display: block; }
 
     .card.wide { flex-direction: row; }
-    .card.wide img { width: 50%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+    .card.wide img { width: 50%; aspect-ratio: 16 / 9; border-bottom: 0; border-right: 1px solid var(--line); }
     .card.wide .body { padding: 1.5rem 1.75rem; align-self: center; }
     .card.wide h3 { font-size: 1.5rem; }
     @media (max-width: 40rem) {
@@ -178,7 +178,15 @@
     <section id="work">
       <div class="wrap">
         <h2>Professional projects</h2>
-        <a class="card wide" href="https://radialgames.com">
+        <a class="card wide" href="https://www.museumor.com">
+          <img src="images/mor.jpg" alt="Inside the Museum of Other Realities: sweeping white sculptural architecture around a floating island of dark, dripping trees" loading="lazy">
+          <div class="body">
+            <h3>Museum of Other Realities</h3>
+            <p>A free, multiplayer VR museum for art that can't exist in the physical world. I was CEO through its 1.0 launch.</p>
+            <span class="url">museumor.com</span>
+          </div>
+        </a>
+        <a class="card wide" href="https://radialgames.com" style="margin-top:1.5rem">
           <img src="images/radialgames.jpg" alt="Radial Games portfolio: Monster Loves You Too, Monster Loves You!, Mini Metro, Fantastic Contraption, and ROCKETSROCKETSROCKETS" loading="lazy">
           <div class="body">
             <h3>Radial Games</h3>
