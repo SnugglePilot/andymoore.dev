@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andy Moore</title>
+  <meta name="description" content="Andy Moore — projects, experiments, and things I've made.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --fg: #1d1b18;
+      --muted: #7a746b;
+      --accent: #d2502b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --fg: #eeeae3;
+        --muted: #8f897f;
+        --accent: #f07a52;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    main { max-width: 34rem; width: 100%; }
+    .tag {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .dot {
+      width: 0.55rem; height: 0.55rem; border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 4rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 1.2rem 0 1rem;
+    }
+    p { font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    footer {
+      margin-top: 3rem;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag"><span class="dot" aria-hidden="true"></span>Under construction</div>
+    <h1>Andy Moore</h1>
+    <p>A home for the things I've built. I'm putting together the list of projects now, so check back soon.</p>
+    <footer><a href="https://github.com/SnugglePilot">github.com/SnugglePilot</a></footer>
+  </main>
+</body>
+</html>
