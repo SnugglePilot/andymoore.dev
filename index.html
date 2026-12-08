@@ -51,7 +51,11 @@
       border-bottom: 1px solid var(--line);
     }
     nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; gap: 1rem; }
-    nav .home { font-weight: 600; color: var(--fg); text-decoration: none; white-space: nowrap; }
+    nav .id { display: flex; align-items: baseline; gap: 0.75rem; white-space: nowrap; }
+    nav .home { font-weight: 600; color: var(--fg); text-decoration: none; }
+    nav .loc { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    nav .loc .flag { font-size: 1rem; letter-spacing: 0; }
+    @media (max-width: 40rem) { nav .loc { display: none; } }
     nav ul { list-style: none; display: flex; gap: 1.25rem; padding: 0; overflow-x: auto; }
     nav ul a {
       font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -60,16 +64,17 @@
     nav ul a:hover { color: var(--accent); }
 
     /* Hero */
-    header.hero { padding-top: 6rem; padding-bottom: 4rem; }
-    .eyebrow {
-      font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted);
+    header.hero { padding-top: 4rem; padding-bottom: 4rem; display: flex; align-items: center; gap: 2.5rem; }
+    .headshot {
+      flex: none; width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -14px rgb(0 0 0 / 0.45);
     }
-    h1 {
-      font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 600; line-height: 1;
-      letter-spacing: -0.025em; margin: 1rem 0 1.25rem;
+    div.headshot {
+      display: grid; place-items: center; background: var(--line);
+      font-size: 3rem; font-weight: 600; color: var(--muted);
     }
     .lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--muted); max-width: 38rem; }
+    @media (max-width: 40rem) { header.hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 2.5rem; } .headshot { width: 7.5rem; height: 7.5rem; } }
 
     /* Sections */
     section { padding: 4rem 0; border-top: 1px solid var(--line); }
@@ -134,13 +139,12 @@
     }
     .btn:hover { background: var(--accent); color: var(--bg); }
 
-    footer { padding: 3rem 0 4rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <nav aria-label="Sections">
     <div class="wrap">
-      <a class="home" href="#top">Andy Moore</a>
+      <div class="id"><a class="home" href="#top">Andy Moore</a><span class="loc">Cascadia <span class="flag" aria-label="Canada">🇨🇦</span></span></div>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -153,8 +157,8 @@
 
   <main id="top">
     <header class="hero wrap">
-      <div class="eyebrow">Vancouver, BC</div>
-      <h1>Andy Moore</h1>
+      <!-- TODO: replace with <img class="headshot" src="images/headshot.jpg" alt="Andy Moore"> -->
+      <div class="headshot" role="img" aria-label="Andy Moore">AM</div>
       <p class="lede">Software engineer and serial founder. Games, VR, Social Infrastructure, and lately, thinking hard about Brain-Computer Interfaces.</p>
     </header>
 
@@ -193,6 +197,10 @@
           <a class="card" href="https://tot.radialgames.com">
             <img src="images/tot.jpg" alt="ToT: how well do your friends know you? A party game for 2 to 16 players" loading="lazy">
             <div class="body"><h3>ToT</h3><p>[WIP] A party game that runs on your phone.</p><span class="url">tot.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://bc.radialgames.com">
+            <img src="images/bc.jpg" alt="Rendered aerial view of a river winding through a mountain valley in BC at sunset" loading="lazy">
+            <div class="body"><h3>BC Backroads</h3><p>[WIP] 1:1 Reconstruction of BC Backroads.</p><span class="url">bc.radialgames.com</span></div>
           </a>
         </div>
       </div>
@@ -235,8 +243,6 @@
           <li><div class="when">2019 – 2023</div><div><h3>Chief Technical Officer <span>· Tangle (absurd:joy)</span></h3><p>Ran engineering for a social co-working SaaS built to scale to millions of users. Built the prototypes that secured seed funding; the team was later acqui-hired by Sony.</p></div></li>
           <li><div class="when">2019</div><div><h3>Chief Executive Officer <span>· Museum of Other Realities</span></h3><p>Set up the studio and guided the 1.0 launch of a multi-user VR gallery for art that can't exist in the physical world. Exited after securing Series A.</p></div></li>
           <li><div class="when">2008 – 2019</div><div><h3>Founder &amp; CEO <span>· Radial Games Corp.</span></h3><p>Shipped 100+ games with a team of up to 30, working with partners like FOX and Adult Swim. Moved the studio to VR in 2015 and shipped pack-in titles for the major headset launches.</p></div></li>
-          <li><div class="when">2012 – 2013</div><div><h3>Game Developer Influencer <span>· Adobe</span></h3><p>Developer outreach, community events, and game jams.</p></div></li>
-          <li><div class="when">2009 – 2012</div><div><h3>Special Projects Manager <span>· Live Virtual Help Desk</span></h3><p>Designed and built a full-stack web app for IT phone support, with VOIP integration, ticketing, and floor analytics.</p></div></li>
           <li><div class="when">2008 – 2010</div><div><h3>Community Designer <span>· inXile Entertainment</span></h3><p>Led community and support for Fantastic Contraption through its acquisition by inXile.</p></div></li>
           <li><div class="when">2001 – 2009</div><div><h3>Founder &amp; CEO <span>· Radial Software Corp.</span></h3><p>Custom productivity software for Fortune 500 IT support companies. Acquired by our largest client.</p></div></li>
           <li><div class="when">2000 – 2004</div><div><h3>Co-founder &amp; CEO <span>· DISCo Software</span></h3><p>B2B logistics SaaS: order automation and route planning for regional couriers. Acquired by our largest client.</p></div></li>
@@ -257,10 +263,6 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© <span id="year">2026</span> Andy Moore</div>
-  </footer>
-
   <script>
     // Assemble the address at runtime so simple scrapers reading the HTML don't find it.
     (function () {
@@ -268,7 +270,6 @@
       var a = document.getElementById("email");
       a.href = "mailto:" + addr;
       document.getElementById("email-text").textContent = addr;
-      document.getElementById("year").textContent = new Date().getFullYear();
     })();
   </script>
 </body>
