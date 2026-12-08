@@ -127,11 +127,16 @@
     .cv p { color: var(--muted); font-size: 1rem; margin-top: 0.2rem; }
     @media (max-width: 40rem) { .cv li { grid-template-columns: 1fr; } .cv .when { padding-top: 0; } }
 
-    /* Airplane */
-    figure.plane img { width: 100%; height: auto; display: block; border-radius: 0.75rem; border: 1px solid var(--line); }
-    figure.plane figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 1rem; }
-    figure.plane .credit { display: block; font-family: var(--mono); font-size: 0.72rem; margin-top: 0.3rem; }
-    figure.plane .credit a { color: inherit; }
+    /* Planes */
+    .planes .grid { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    @media (max-width: 56rem) { .planes .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 30rem) { .planes .grid { grid-template-columns: 1fr; } }
+    .planes .card img { aspect-ratio: 16 / 9; object-position: center; }
+    .planes .card:hover { transform: none; border-color: var(--line); box-shadow: none; }
+    .planes .credit { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.6rem; opacity: 0.8; }
+    .planes .credit a { color: inherit; }
+    .planes h3 a { color: inherit; text-decoration-color: var(--line); }
+    .planes h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
     /* Contact */
     .contact { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
@@ -260,16 +265,42 @@
       </div>
     </section>
 
-    <section id="airplane">
+    <section id="planes" class="planes">
       <div class="wrap">
-        <h2>A picture of my favourite airplane</h2>
-        <figure class="plane">
-          <img src="images/valkyrie.jpg" alt="A sleek, dark Cobalt Valkyrie canard aircraft in flight over the hills and farmland of California" loading="lazy" width="1080" height="675">
-          <figcaption>
-            The Cobalt Valkyrie-X. Ideally the rose-gold limited edition.
-            <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Valkyrie_aircraft.png">Cotillardq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</span>
-          </figcaption>
-        </figure>
+        <h2>My favourite planes</h2>
+        <div class="grid">
+          <div class="card">
+            <img src="images/plane-valkyrie.jpg" alt="A rose-gold Cobalt Valkyrie canard aircraft on a reflective white floor" loading="lazy">
+            <div class="body">
+              <h3><a href="https://en.wikipedia.org/wiki/Cobalt_Valkyrie">Cobalt Valkyrie-X</a></h3>
+              <p>The rose-gold limited edition, naturally.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="images/plane-spitfire.jpg" alt="A sky-blue Supermarine Spitfire PR.XI with black and white invasion stripes, flying toward the camera" loading="lazy">
+            <div class="body">
+              <h3><a href="https://en.wikipedia.org/wiki/Supermarine_Spitfire_(late_Merlin-powered_variants)#PR_Mk_XI">Supermarine Spitfire PR.XI</a></h3>
+              <p>Unarmed, sky-blue photo reconnaissance. Speed was its only defence.</p>
+              <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_XI_PL983_G-PRXI_Duxford_Flying_Finale_2024_01.jpg">Julian Herzog</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+            </div>
+          </div>
+          <div class="card">
+            <img src="images/plane-bugatti.jpg" alt="The blue Bugatti 100P racing plane on display in a museum" loading="lazy">
+            <div class="body">
+              <h3><a href="https://en.wikipedia.org/wiki/Bugatti_100P">Bugatti 100P</a></h3>
+              <p>Ettore Bugatti's 1930s air racer: twin engines and contra-rotating props.</p>
+              <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Bugatti_100_(cn_1)_(7-29-2023).jpg">ZLEA</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+            </div>
+          </div>
+          <div class="card">
+            <img src="images/plane-macchi.jpg" alt="Black-and-white 1930s photo of the Macchi M.C.72 racing floatplane on its twin floats" loading="lazy">
+            <div class="body">
+              <h3><a href="https://en.wikipedia.org/wiki/Macchi_M.C.72">Macchi M.C.72</a></h3>
+              <p>Since 1934, still the fastest piston-engined seaplane ever flown.</p>
+              <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Macchi_MC72.jpg">The Air and Sea Co.</a>, public domain</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
