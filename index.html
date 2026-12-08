@@ -4,73 +4,272 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andy Moore</title>
-  <meta name="description" content="Andy Moore — projects, experiments, and things I've made.">
+  <meta name="description" content="Andy Moore: software engineer and founder in Vancouver, BC. Projects, experience, and how to get in touch.">
+  <meta property="og:title" content="Andy Moore">
+  <meta property="og:description" content="Software engineer and founder in Vancouver, BC.">
+  <meta property="og:url" content="https://andymoore.dev/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
   <style>
     :root {
       --bg: #f6f3ee;
+      --card: #fffdf9;
       --fg: #1d1b18;
-      --muted: #7a746b;
+      --muted: #6f695f;
+      --line: #e3ddd2;
       --accent: #d2502b;
+      --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #151412;
+        --card: #1d1c19;
         --fg: #eeeae3;
-        --muted: #8f897f;
+        --muted: #9a9389;
+        --line: #2f2c27;
         --accent: #f07a52;
       }
     }
     * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       background: var(--bg);
       color: var(--fg);
-      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.6;
     }
-    main { max-width: 34rem; width: 100%; }
-    .tag {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .dot {
-      width: 0.55rem; height: 0.55rem; border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-    @keyframes pulse { 50% { opacity: 0.25; } }
-    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
-    h1 {
-      font-size: clamp(2.6rem, 8vw, 4rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin: 1.2rem 0 1rem;
-    }
-    p { font-size: 1.2rem; line-height: 1.6; color: var(--muted); }
     a { color: var(--accent); text-underline-offset: 0.2em; }
-    footer {
-      margin-top: 3rem;
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.85rem;
+    .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; gap: 1rem; }
+    nav .home { font-weight: 600; color: var(--fg); text-decoration: none; white-space: nowrap; }
+    nav ul { list-style: none; display: flex; gap: 1.25rem; padding: 0; overflow-x: auto; }
+    nav ul a {
+      font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; white-space: nowrap;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* Hero */
+    header.hero { padding-top: 6rem; padding-bottom: 4rem; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 600; line-height: 1;
+      letter-spacing: -0.025em; margin: 1rem 0 1.25rem;
+    }
+    .lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--muted); max-width: 38rem; }
+
+    /* Sections */
+    section { padding: 4rem 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 2rem;
+    }
+    .prose { max-width: 40rem; }
+    .prose p + p { margin-top: 1rem; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden;
+      color: inherit; text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.3);
+    }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+    .card img, .card .ph {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
+      border-bottom: 1px solid var(--line); display: block; background: var(--line);
+    }
+    .card .ph {
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 30%, #6b8f4e, #2c3a22 70%);
+      color: #e6f0d8; font-family: var(--mono); font-size: 1.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .card .body { padding: 1rem 1.15rem 1.2rem; }
+    .card h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
+    .card p { color: var(--muted); font-size: 1rem; margin-top: 0.3rem; line-height: 1.45; }
+    .card .url { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.6rem; display: block; }
+
+    .card.wide { flex-direction: row; }
+    .card.wide img { width: 50%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+    .card.wide .body { padding: 1.5rem 1.75rem; align-self: center; }
+    .card.wide h3 { font-size: 1.5rem; }
+    @media (max-width: 40rem) {
+      .card.wide { flex-direction: column; }
+      .card.wide img { width: 100%; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+
+    /* CV */
+    .cv { list-style: none; padding: 0; max-width: 46rem; }
+    .cv li { display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+    .cv li:first-child { padding-top: 0; }
+    .cv .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.3rem; }
+    .cv h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+    .cv h3 span { font-weight: 400; color: var(--muted); }
+    .cv p { color: var(--muted); font-size: 1rem; margin-top: 0.2rem; }
+    @media (max-width: 40rem) { .cv li { grid-template-columns: 1fr; } .cv .when { padding-top: 0; } }
+
+    /* Contact */
+    .contact { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .btn {
+      font-family: var(--mono); font-size: 0.9rem; text-decoration: none;
+      padding: 0.7rem 1.1rem; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent);
+    }
+    .btn:hover { background: var(--accent); color: var(--bg); }
+
+    footer { padding: 3rem 0 4rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <main>
-    <div class="tag"><span class="dot" aria-hidden="true"></span>Under construction</div>
-    <h1>Andy Moore</h1>
-    <p>A home for the things I've built. I'm putting together the list of projects now, so check back soon.</p>
-    <footer><a href="https://github.com/SnugglePilot">github.com/SnugglePilot</a></footer>
+  <nav aria-label="Sections">
+    <div class="wrap">
+      <a class="home" href="#top">Andy Moore</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero wrap">
+      <div class="eyebrow">Vancouver, BC</div>
+      <h1>Andy Moore</h1>
+      <p class="lede">Software engineer and serial founder. Games, VR, Social Infrastructure, and lately, thinking hard about Brain-Computer Interfaces.</p>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>About me</h2>
+        <div class="prose">
+          <p>I've been a software engineer my whole life and a company leader since I graduated. I started my first software company in the late '90s, and have built and sold a couple of SaaS businesses since.</p>
+          <p>In 2008 I co-founded Radial Games, which is still going today. We were one of two companies to lead the VR launch in 2016, with <em>Fantastic Contraption</em> as a pack-in title on the HTC Vive. After that I was CEO at the Museum of Other Realities, then CTO at absurd:joy, where I co-invented the social co-working app Tangle. Sony Interactive Entertainment acqui-hired that team, and I spent the next few years leading R&amp;D teams there.</p>
+          <p>These days I'm running Prosocial Design, a lab for healthier social spaces, and tinkering on a pile of side projects.</p>
+          <p>Once I accidentally slipped on a banana peel and became a commercial flight instructor.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Personal projects</h2>
+        <div class="grid">
+          <a class="card" href="https://westernharlot.com">
+            <img src="images/westernharlot.jpg" alt="A grey Subaru Crosstrek parked in fresh snow beneath evergreen-covered mountains" loading="lazy">
+            <div class="body"><h3>The Western Harlot</h3><p>I'm slowly turning into a car guy?</p><span class="url">westernharlot.com</span></div>
+          </a>
+          <a class="card" href="https://decay.radialgames.com">
+            <div class="ph" aria-hidden="true">Decay</div>
+            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://terns.radialgames.com">
+            <img src="images/terns.jpg" alt="Terns 2 title screen with three ornate pilot portraits: The Tern, The Shrike, and The Owl" loading="lazy">
+            <div class="body"><h3>Terns 2</h3><p>[WIP] A steampunk aviation auto-battler.</p><span class="url">terns.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://bugbowl.radialgames.com">
+            <img src="images/bugbowl.jpg" alt="SnuggleBugs! title screen with a level-select row over a jungle bowl" loading="lazy">
+            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A bug-dropping match 3.</p><span class="url">bugbowl.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://tot.radialgames.com">
+            <img src="images/tot.jpg" alt="ToT: how well do your friends know you? A party game for 2 to 16 players" loading="lazy">
+            <div class="body"><h3>ToT</h3><p>[WIP] A party game that runs on your phone.</p><span class="url">tot.radialgames.com</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <h2>Professional projects</h2>
+        <a class="card wide" href="https://radialgames.com">
+          <img src="images/radialgames.jpg" alt="Radial Games portfolio: Monster Loves You Too, Monster Loves You!, Mini Metro, Fantastic Contraption, and ROCKETSROCKETSROCKETS" loading="lazy">
+          <div class="body">
+            <h3>Radial Games</h3>
+            <p>The independent Vancouver game studio I co-founded in 2008. Titles include Fantastic Contraption, Monster Loves You!, SteamBirds, and ROCKETSROCKETSROCKETS.</p>
+            <span class="url">radialgames.com</span>
+          </div>
+        </a>
+        <div class="grid" style="margin-top:1.5rem">
+          <a class="card" href="https://vanchat.ca">
+            <img src="images/vanchat.jpg" alt="VanChat landing page showing a group chat and a friends-only timeline" loading="lazy">
+            <div class="body"><h3>VanChat</h3><p>Social media... but good?</p><span class="url">vanchat.ca</span></div>
+          </a>
+          <a class="card" href="https://eelnet.dev">
+            <img src="images/eelnet.jpg" alt="EelNet: free peer-to-peer networking for multiplayer games" loading="lazy">
+            <div class="body"><h3>EelNet</h3><p>Free peer-to-peer networking for multiplayer games.</p><span class="url">eelnet.dev</span></div>
+          </a>
+          <a class="card" href="https://prosocial.design">
+            <img src="images/prosocial.jpg" alt="Prosocial Design Inc.: technology can bring out the best in us" loading="lazy">
+            <div class="body"><h3>Prosocial Design</h3><p>A design lab for healthier social spaces.</p><span class="url">prosocial.design</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <ol class="cv">
+          <li><div class="when">2026 – now</div><div><h3>Founder <span>· Prosocial Design Inc.</span></h3><p>Tinkering on experimental technology to make the world a better place.</p></div></li>
+          <li><div class="when">2024 – 2026</div><div><h3>Sr. Director of Engineering <span>· Sony Interactive Entertainment</span></h3><p>Led a technical team inside an R&amp;D sandbox.</p></div></li>
+          <li><div class="when">2019 – 2023</div><div><h3>Chief Technical Officer <span>· Tangle (absurd:joy)</span></h3><p>Ran engineering for a social co-working SaaS built to scale to millions of users. Built the prototypes that secured seed funding; the team was later acqui-hired by Sony.</p></div></li>
+          <li><div class="when">2019</div><div><h3>Chief Executive Officer <span>· Museum of Other Realities</span></h3><p>Set up the studio and guided the 1.0 launch of a multi-user VR gallery for art that can't exist in the physical world. Exited after securing Series A.</p></div></li>
+          <li><div class="when">2008 – 2019</div><div><h3>Founder &amp; CEO <span>· Radial Games Corp.</span></h3><p>Shipped 100+ games with a team of up to 30, working with partners like FOX and Adult Swim. Moved the studio to VR in 2015 and shipped pack-in titles for the major headset launches.</p></div></li>
+          <li><div class="when">2012 – 2013</div><div><h3>Game Developer Influencer <span>· Adobe</span></h3><p>Developer outreach, community events, and game jams.</p></div></li>
+          <li><div class="when">2009 – 2012</div><div><h3>Special Projects Manager <span>· Live Virtual Help Desk</span></h3><p>Designed and built a full-stack web app for IT phone support, with VOIP integration, ticketing, and floor analytics.</p></div></li>
+          <li><div class="when">2008 – 2010</div><div><h3>Community Designer <span>· inXile Entertainment</span></h3><p>Led community and support for Fantastic Contraption through its acquisition by inXile.</p></div></li>
+          <li><div class="when">2001 – 2009</div><div><h3>Founder &amp; CEO <span>· Radial Software Corp.</span></h3><p>Custom productivity software for Fortune 500 IT support companies. Acquired by our largest client.</p></div></li>
+          <li><div class="when">2000 – 2004</div><div><h3>Co-founder &amp; CEO <span>· DISCo Software</span></h3><p>B2B logistics SaaS: order automation and route planning for regional couriers. Acquired by our largest client.</p></div></li>
+        </ol>
+        <p style="margin-top:1.5rem"><a href="https://www.linkedin.com/in/aamoore/">Full history on LinkedIn →</a></p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <div class="prose"><p>I'm open to new opportunities, collaborations, and conversations about airplanes. The best way to reach me is email.</p></div>
+        <div class="contact">
+          <a class="btn" id="email" href="#contact">Email: <span id="email-text">capnandymoore [at] gmail [dot] com</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/aamoore/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">© <span id="year">2026</span> Andy Moore</div>
+  </footer>
+
+  <script>
+    // Assemble the address at runtime so simple scrapers reading the HTML don't find it.
+    (function () {
+      var addr = ["capnandymoore", "gmail.com"].join("@");
+      var a = document.getElementById("email");
+      a.href = "mailto:" + addr;
+      document.getElementById("email-text").textContent = addr;
+      document.getElementById("year").textContent = new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
