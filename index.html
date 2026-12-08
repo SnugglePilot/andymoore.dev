@@ -127,6 +127,12 @@
     .cv p { color: var(--muted); font-size: 1rem; margin-top: 0.2rem; }
     @media (max-width: 40rem) { .cv li { grid-template-columns: 1fr; } .cv .when { padding-top: 0; } }
 
+    /* Airplane */
+    figure.plane img { width: 100%; height: auto; display: block; border-radius: 0.75rem; border: 1px solid var(--line); }
+    figure.plane figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 1rem; }
+    figure.plane .credit { display: block; font-family: var(--mono); font-size: 0.72rem; margin-top: 0.3rem; }
+    figure.plane .credit a { color: inherit; }
+
     /* Contact */
     .contact { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
     .btn {
@@ -243,6 +249,19 @@
           <li><div class="when">2000 – 2004</div><div><h3>Co-founder &amp; CEO <span>· DISCo Software</span></h3><p>B2B logistics SaaS: order automation and route planning for regional couriers. Acquired by our largest client.</p></div></li>
         </ol>
         <p style="margin-top:1.5rem"><a href="https://www.linkedin.com/in/aamoore/">Full history on LinkedIn →</a></p>
+      </div>
+    </section>
+
+    <section id="airplane">
+      <div class="wrap">
+        <h2>A picture of my favourite airplane</h2>
+        <figure class="plane">
+          <img src="images/valkyrie.jpg" alt="A sleek, dark Cobalt Valkyrie canard aircraft in flight over the hills and farmland of California" loading="lazy" width="1080" height="675">
+          <figcaption>
+            The Cobalt Valkyrie-X. Ideally the rose-gold limited edition.
+            <span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Valkyrie_aircraft.png">Cotillardq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
