@@ -101,11 +101,11 @@
       color: inherit; text-decoration: none;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover, .card:focus-visible {
+    a.card:hover, a.card:focus-visible {
       transform: translateY(-3px); border-color: var(--accent);
       box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.3);
     }
-    @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } a.card:hover { transform: none; } }
     .card img, .card .ph {
       width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
       border-bottom: 1px solid var(--line); display: block; background: var(--line);
@@ -119,6 +119,7 @@
     .card h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
     .card p { color: var(--muted); font-size: 1rem; margin-top: 0.3rem; line-height: 1.45; }
     .card .url { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-top: 0.6rem; display: block; }
+    .card .url.quiet { color: var(--muted); }
 
     .card.wide { flex-direction: row; }
     .card.wide img { width: 50%; aspect-ratio: 16 / 9; border-bottom: 0; border-right: 1px solid var(--line); }
@@ -144,7 +145,6 @@
     @media (max-width: 56rem) { .planes .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 30rem) { .planes .grid { grid-template-columns: 1fr; } }
     .planes .card img { aspect-ratio: 16 / 9; object-position: center; }
-    .planes .card:hover { transform: none; border-color: var(--line); box-shadow: none; }
     .planes .credit { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin-top: 0.6rem; opacity: 0.8; }
     .planes .credit a { color: inherit; }
     .planes h3 a { color: inherit; text-decoration-color: var(--line); }
@@ -212,7 +212,7 @@
         <h2>Professional projects</h2>
         <div class="grid">
           <a class="card" href="https://vanchat.ca" target="_blank" rel="noopener">
-            <img src="images/vanchat.jpg" alt="VanChat landing page showing a group chat and a friends-only timeline" loading="lazy">
+            <img src="images/vanchat.png" alt="The VanChat app icon: a smiling van inside a white speech bubble, on bright blue" loading="lazy">
             <div class="body"><h3>VanChat</h3><p>Social media... but good?</p><span class="url">vanchat.ca</span></div>
           </a>
           <a class="card" href="https://eelnet.dev" target="_blank" rel="noopener">
@@ -271,6 +271,18 @@
             <div class="ph" aria-hidden="true">Decay</div>
             <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
           </a>
+          <a class="card" href="https://snugglepilot.github.io/john-companai/" target="_blank" rel="noopener">
+            <img src="images/john-companai.jpg" alt="John CompanAI: the turn at a glance, a numbered list of the phases of a John Company turn, with a row of climate buttons" loading="lazy">
+            <div class="body"><h3>John CompanAI</h3><p>A player aid for running the Crown, the automated opponent in the board game John Company.</p><span class="url">snugglepilot.github.io/john-companai</span></div>
+          </a>
+          <a class="card" href="https://camo.radialgames.com" target="_blank" rel="noopener">
+            <img src="images/suckers.jpg" alt="Suckers! Can you spot the bluffer? Five colourful blobs and an octopus in a ninja mask peek up over a green camouflage background" loading="lazy">
+            <div class="body"><h3>Suckers!</h3><p>A bluffing game for 3 to 8 friends, played on your phones.</p><span class="url">camo.radialgames.com</span></div>
+          </a>
+          <div class="card">
+            <img src="images/rabbitat.jpg" alt="Rabbitat title screen: a menu beside a riveted porthole looking out at a cratered, ice-capped moon" loading="lazy">
+            <div class="body"><h3>Rabbitat</h3><p>[WIP] A first-person co-op survival game about thawing a frozen moon for your bunnies.</p><span class="url quiet">Not public yet</span></div>
+          </div>
         </div>
       </div>
     </section>
