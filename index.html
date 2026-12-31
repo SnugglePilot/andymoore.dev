@@ -134,6 +134,7 @@
     .cv { list-style: none; padding: 0; max-width: 46rem; }
     .cv li { display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
     .cv li:first-child { padding-top: 0; }
+    .cv li.same-team { border-bottom-style: dashed; }
     .cv .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.3rem; }
     .cv h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
     .cv h3 span { font-weight: 400; color: var(--muted); }
@@ -263,26 +264,26 @@
             <img src="images/tot.jpg" alt="ToT: how well do your friends know you? A party game for 2 to 16 players" loading="lazy">
             <div class="body"><h3>ToT</h3><p>[WIP] An experimental P2P party game that runs on your phone.</p><span class="url">tot.radialgames.com</span></div>
           </a>
-          <a class="card" href="https://bugbowl.radialgames.com" target="_blank" rel="noopener">
-            <img src="images/bugbowl.jpg" alt="The SnuggleBugs! logo, with a red bug peeking over the letters, above a jungle tree-stump bowl" loading="lazy">
-            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A hand-drawn match-3 made with family over the holidays.</p><span class="url">bugbowl.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://decay.radialgames.com" target="_blank" rel="noopener">
-            <div class="ph" aria-hidden="true">Decay</div>
-            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
+          <a class="card" href="https://camo.radialgames.com" target="_blank" rel="noopener">
+            <img src="images/suckers.jpg" alt="Suckers! Can you spot the bluffer? Five colourful blobs and an octopus in a ninja mask peek up over a green camouflage background" loading="lazy">
+            <div class="body"><h3>Suckers!</h3><p>A bluffing game for 3 to 8 friends, played on your phones.</p><span class="url">camo.radialgames.com</span></div>
           </a>
           <a class="card" href="https://snugglepilot.github.io/john-companai/" target="_blank" rel="noopener">
             <img src="images/john-companai.jpg" alt="John CompanAI: the turn at a glance, a numbered list of the phases of a John Company turn, with a row of climate buttons" loading="lazy">
             <div class="body"><h3>John CompanAI</h3><p>A player aid for running the Crown, the automated opponent in the board game John Company.</p><span class="url">snugglepilot.github.io/john-companai</span></div>
           </a>
-          <a class="card" href="https://camo.radialgames.com" target="_blank" rel="noopener">
-            <img src="images/suckers.jpg" alt="Suckers! Can you spot the bluffer? Five colourful blobs and an octopus in a ninja mask peek up over a green camouflage background" loading="lazy">
-            <div class="body"><h3>Suckers!</h3><p>A bluffing game for 3 to 8 friends, played on your phones.</p><span class="url">camo.radialgames.com</span></div>
-          </a>
           <div class="card">
             <img src="images/rabbitat.jpg" alt="Rabbitat title screen: a menu beside a riveted porthole looking out at a cratered, ice-capped moon" loading="lazy">
             <div class="body"><h3>Rabbitat</h3><p>[WIP] A first-person co-op survival game about thawing a frozen moon for your bunnies.</p><span class="url quiet">Not public yet</span></div>
           </div>
+          <a class="card" href="https://decay.radialgames.com" target="_blank" rel="noopener">
+            <div class="ph" aria-hidden="true">Decay</div>
+            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
+          </a>
+          <a class="card" href="https://bugbowl.radialgames.com" target="_blank" rel="noopener">
+            <img src="images/bugbowl.jpg" alt="The SnuggleBugs! logo, with a red bug peeking over the letters, above a jungle tree-stump bowl" loading="lazy">
+            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A hand-drawn match-3 made with family over the holidays.</p><span class="url">bugbowl.radialgames.com</span></div>
+          </a>
         </div>
       </div>
     </section>
@@ -292,11 +293,11 @@
         <h2>Selected Experience</h2>
         <ol class="cv">
           <li><div class="when">2026 – now</div><div><h3>Founder <span>· Prosocial Design Inc.</span></h3><p>Founded a company to produce VanChat and other positive social experiments.</p></div></li>
-          <li><div class="when">2024 – 2026</div><div><h3>Sr. Director of Engineering <span>· Sony Interactive Entertainment</span></h3><p>Led a secretive technical team inside an R&amp;D division.</p></div></li>
-          <li><div class="when">2019 – 2023</div><div><h3>Chief Technical Officer <span>· Tangle (absurd:joy)</span></h3><p>Ran engineering for a social co-working SaaS built to scale to millions of users. Built the prototypes that secured seed funding; the team was later acqui-hired by Sony.</p></div></li>
+          <li class="same-team"><div class="when">… – 2026</div><div><h3>Sr. Director of Engineering <span>· Sony Interactive Entertainment</span></h3><p>Led a secretive technical team inside an R&amp;D division.</p></div></li>
+          <li><div class="when">2019 – …</div><div><h3>Chief Technical Officer <span>· Tangle (absurd:joy)</span></h3><p>Ran engineering for a social co-working SaaS built to scale to millions of users. Built the prototypes that secured seed funding; the team was later acqui-hired by Sony.</p></div></li>
           <li><div class="when">2019</div><div><h3>Chief Executive Officer <span>· Museum of Other Realities</span></h3><p>Set up the studio and guided the 1.0 launch of a multi-user VR gallery for art that can't exist in the physical world.</p></div></li>
           <li><div class="when">2008 – 2019</div><div><h3>Founder &amp; CEO <span>· Radial Games Corp.</span></h3><p>Shipped 100+ games, working with partners like FOX and Adult Swim. Moved the studio to VR in 2015 and shipped pack-in titles for the major headset launches.</p></div></li>
-          <li><div class="when">2001 – 2009</div><div><h3>Founder &amp; CEO <span>· Radial Software Corp.</span></h3><p>Ran a successful productivity software design firm</p></div></li>
+          <li><div class="when">2001 – 2009</div><div><h3>Founder &amp; CEO <span>· Radial Software Corp.</span></h3><p>Ran a successful productivity software design firm, building bespoke B2B software solutions for enterprise clients.</p></div></li>
           <li><div class="when">2000 – 2004</div><div><h3>Co-founder &amp; CEO <span>· DISCo Software</span></h3><p>Founded a B2B SaaS company focusing on logistics management.</p></div></li>
         </ol>
         <p style="margin-top:1.5rem"><a href="https://www.linkedin.com/in/aamoore/" target="_blank" rel="noopener">Full history on LinkedIn →</a></p>
