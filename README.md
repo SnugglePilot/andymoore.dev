@@ -25,6 +25,12 @@ node tools/shot.mjs https://bugbowl.radialgames.com images/bugbowl.jpg --width 8
 
 # Suckers!: wait for the title screen to settle
 node tools/shot.mjs https://camo.radialgames.com images/suckers.jpg --width 800 --wait 5000
+
+# What'll it be, ↨εφδ∩? (the barspace repo): wait for the title screen
+node tools/shot.mjs https://radialgames.github.io/barspace/ images/barspace.jpg --width 800 --wait 5000
+
+# Lossif: enlarge the 16:9 picture to fill the 16:10 card
+node tools/shot.mjs https://radialgames.github.io/lossif/ images/lossif.jpg --width 800 --wait 4000 --css 'canvas { transform: scale(1.1112); }' --settle 500
 ```
 
 VanChat's card is the app icon, not a screenshot: the 1024px iOS icon from the `vanchat` repo, widened to the card shape with the icon's own background colour:
@@ -43,7 +49,7 @@ node tools/shot.mjs 'data:text/html,<body style="margin:0;height:100vh;display:g
 
 Radial Games' card is the studio logo itself: `images/radialgames.png` is a copy of `art/logo-radial-white_x2.png` from the `radialgames.com` repo. It is white on transparent, so the card sets the backdrop (the site's own `#0c0407`) and the `logo` class keeps the image whole and centred instead of cropping it.
 
-Rabbitat has no public address, so its card has no link and its image comes from the game's own screenshot tool, run in the `rabbitat` repo (the title's moon is random, so each capture differs):
+Cards in the Workshop section have no links, on purpose. Rabbitat has no public address, so its image comes from the game's own screenshot tool, run in the `rabbitat` repo (the title's moon is random, so each capture differs):
 
 ```sh
 npm run shot -- --url '/?title=1' --size 1280x800 --out /tmp/rabbitat.png \

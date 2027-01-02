@@ -64,15 +64,6 @@
     }
     nav ul a:hover { color: var(--accent); }
 
-    /* Hero */
-    header.hero { padding-top: 4rem; padding-bottom: 4rem; display: flex; align-items: center; gap: 2.5rem; }
-    .headshot {
-      flex: none; width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover;
-      border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -14px rgb(0 0 0 / 0.45);
-    }
-    .lede { font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--muted); max-width: 38rem; }
-    @media (max-width: 40rem) { header.hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-top: 2.5rem; } .headshot { width: 7.5rem; height: 7.5rem; } }
-
     /* Sections */
     section { padding: 4rem 0; border-top: 1px solid var(--line); }
     h2 {
@@ -82,11 +73,18 @@
     .prose { max-width: 40rem; }
     .prose p + p { margin-top: 1rem; }
 
-    /* About: a ROCKETSROCKETSROCKETS rocket and its trail fill the space to the right of the text */
+    /* About: the headshot, then a ROCKETSROCKETSROCKETS rocket and its trail, fill the space to the right of the text */
+    #about { border-top: 0; }
     #about .wrap { position: relative; }
+    .headshot {
+      position: absolute; top: 0; right: 1.5rem; width: 10rem; height: 10rem; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -14px rgb(0 0 0 / 0.45);
+    }
+    @media (max-width: 58rem) { .headshot { position: static; float: right; margin: 0 0 1.5rem 2rem; } }
+    @media (max-width: 40rem) { .headshot { float: none; display: block; width: 7.5rem; height: 7.5rem; margin: 0 0 1.5rem; } #about { padding-top: 2.5rem; } }
     .flight {
-      position: absolute; top: -1.5rem; right: 1.5rem;
-      width: calc(100% - 46rem); height: calc(100% + 3.5rem);
+      position: absolute; top: 11.5rem; right: 1.5rem;
+      width: calc(100% - 46rem); height: calc(100% - 9.5rem);
       overflow: visible; pointer-events: none;
     }
     @media (max-width: 58rem) { .flight { display: none; } }
@@ -130,6 +128,19 @@
       .card.wide { flex-direction: column; }
       .card.wide img { width: 100%; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
     }
+
+    /* Workshop: closed on every visit */
+    #workshop summary { display: flex; align-items: center; gap: 0.6rem; width: fit-content; color: var(--accent); cursor: pointer; list-style: none; }
+    #workshop summary::-webkit-details-marker { display: none; }
+    #workshop summary::before {
+      content: ""; border: solid transparent; border-width: 0.32rem 0 0.32rem 0.5rem; border-left-color: currentColor;
+      transition: rotate 0.15s ease;
+    }
+    #workshop details[open] summary::before { rotate: 90deg; }
+    #workshop summary h2 { margin: 0; }
+    #workshop summary:hover h2 { text-decoration: underline; text-underline-offset: 0.3em; }
+    #workshop .grid { margin-top: 2rem; }
+    @media (prefers-reduced-motion: reduce) { #workshop summary::before { transition: none; } }
 
     /* CV */
     .cv { list-style: none; padding: 0; max-width: 46rem; }
@@ -177,13 +188,9 @@
   </nav>
 
   <main id="top">
-    <header class="hero wrap">
-      <img class="headshot" src="images/headshot.jpg" alt="Andy Moore, smiling, in a grey flat cap and orange vest">
-      <p class="lede">Founder<br>Business Leader<br>Creative Punk</p>
-    </header>
-
     <section id="about">
       <div class="wrap">
+        <img class="headshot" src="images/headshot.jpg" alt="Andy Moore, smiling, in a grey flat cap and orange vest">
         <h2>About me</h2>
         <div class="prose">
           <p>I've been a software engineer my whole life; professionally I have used those skills to focus on project & people management. I started my first software company in the late '90s, and have sold a handful of SaaS businesses since; my past inventions are now owned by companies like Adobe, FedEx, Netflix, Salesforce, Fox, Adult Swim, and Sony.</p>
@@ -247,7 +254,7 @@
 
     <section id="projects">
       <div class="wrap">
-        <h2>Personal projects</h2>
+        <h2>Selected personal projects</h2>
         <div class="grid">
           <a class="card" href="https://bc.radialgames.com" target="_blank" rel="noopener">
             <img src="images/bc.jpg" alt="Rendered aerial view of a river winding through a mountain valley in BC at sunset" loading="lazy">
@@ -269,23 +276,41 @@
             <img src="images/john-companai.jpg" alt="The Crown, drawn as a satirical etching: a stout clockwork courtier in a red coat and an oversized crown, wound by a brass key in his back, admiring a single red cube" loading="lazy">
             <div class="body"><h3>John CompanAI</h3><p>A player aid for running the Crown, the automated opponent in the board game John Company.</p><span class="url">snugglepilot.github.io/john-companai</span></div>
           </a>
-          <div class="card">
-            <img src="images/rabbitat.jpg" alt="Rabbitat title screen: a menu beside a riveted porthole looking out at a cratered, ice-capped moon" loading="lazy">
-            <div class="body"><h3>Rabbitat</h3><p>[WIP] A first-person co-op survival game about thawing a frozen moon for your bunnies.</p><span class="url quiet">Not public yet</span></div>
-          </div>
-          <a class="card" href="https://decay.radialgames.com" target="_blank" rel="noopener">
-            <div class="ph" aria-hidden="true">Decay</div>
-            <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p><span class="url">decay.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://terns.radialgames.com" target="_blank" rel="noopener">
-            <img src="images/terns.jpg" alt="Riveted steel hangar doors with a brass winged emblem and a brass nameplate reading TERNS" loading="lazy">
-            <div class="body"><h3>Terns</h3><p>[WIP] A steampunk aviation auto-battler.</p><span class="url">terns.radialgames.com</span></div>
-          </a>
-          <a class="card" href="https://bugbowl.radialgames.com" target="_blank" rel="noopener">
-            <img src="images/bugbowl.jpg" alt="The SnuggleBugs! logo, with a red bug peeking over the letters, above a jungle tree-stump bowl" loading="lazy">
-            <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A hand-drawn match-3 made with family over the holidays.</p><span class="url">bugbowl.radialgames.com</span></div>
-          </a>
         </div>
+      </div>
+    </section>
+
+    <section id="workshop">
+      <div class="wrap">
+        <details>
+          <summary><h2>Workshop</h2></summary>
+          <div class="grid">
+            <div class="card">
+              <img src="images/rabbitat.jpg" alt="Rabbitat title screen: a menu beside a riveted porthole looking out at a cratered, ice-capped moon" loading="lazy">
+              <div class="body"><h3>Rabbitat</h3><p>[WIP] A first-person co-op survival game about thawing a frozen moon for your bunnies.</p></div>
+            </div>
+            <div class="card">
+              <div class="ph" aria-hidden="true">Decay</div>
+              <div class="body"><h3>Decay</h3><p>[WIP] A game celebrating indie pixel art.</p></div>
+            </div>
+            <div class="card">
+              <img src="images/terns.jpg" alt="Riveted steel hangar doors with a brass winged emblem and a brass nameplate reading TERNS" loading="lazy">
+              <div class="body"><h3>Terns</h3><p>[WIP] A steampunk aviation auto-battler.</p></div>
+            </div>
+            <div class="card">
+              <img src="images/bugbowl.jpg" alt="The SnuggleBugs! logo, with a red bug peeking over the letters, above a jungle tree-stump bowl" loading="lazy">
+              <div class="body"><h3>SnuggleBugs!</h3><p>[WIP] A hand-drawn match-3 made with family over the holidays.</p></div>
+            </div>
+            <div class="card">
+              <img src="images/barspace.jpg" alt="Title screen: a blue three-eyed alien and a brain in a glass dome at a bar counter, in front of a starfield" loading="lazy">
+              <div class="body"><h3>What'll it be, ↨εφδ∩?</h3><p>A bar... IN SPACE!!!! A 2013 game-jam game, rebuilt for the web.</p></div>
+            </div>
+            <div class="card">
+              <img src="images/lossif.jpg" alt="Lossif title screen: a pixel-art spaceship towing cargo past a purple nebula, under a chunky gold logo" loading="lazy">
+              <div class="body"><h3>Lossif</h3><p>A '90s-style point-and-click sci-fi adventure, based on my NaNoWriMo novel.</p></div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
