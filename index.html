@@ -73,7 +73,7 @@
     .prose { max-width: 40rem; }
     .prose p + p { margin-top: 1rem; }
 
-    /* About: the headshot, then a ROCKETSROCKETSROCKETS rocket and its trail, fill the space to the right of the text */
+    /* About: the headshot, then a ROCKETSROCKETSROCKETS rocket and its twin trails, fill the space to the right of the text */
     #about { border-top: 0; }
     #about .wrap { position: relative; }
     .headshot {
@@ -88,11 +88,13 @@
       overflow: visible; pointer-events: none;
     }
     @media (max-width: 58rem) { .flight { display: none; } }
-    .flight .trail { fill: none; stroke: url(#trail-fade); stroke-width: 4; stroke-linecap: round; }
+    .flight .trail { fill: none; stroke: url(#trail-fade); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .flight .course { fill: none; }
     .flight stop { stop-color: var(--accent); }
 
     /* Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.5rem; }
+    #work .grid { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } /* stretch to line up with the wide cards below */
     .card {
       display: flex; flex-direction: column;
       background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden;
@@ -207,10 +209,12 @@
               <stop offset="1" stop-opacity="1"/>
             </linearGradient>
           </defs>
-          <path class="trail" d="M36 648 C36 570 250 590 250 500 C250 420 100 420 100 330 C100 300 124 276 153 276 C182 276 204 300 204 330 C204 360 180 382 150 382 C100 382 40 352 40 280 C40 190 156 242 204 112"/>
-          <!-- The sprite points up and its engine is 115.25 down its centre line; turned to face along the trail -->
-          <g class="rocket" transform="translate(204 112) rotate(-69.7)">
-            <image href="images/rocket.png" x="-26" y="-115.25" width="52" height="126.5" transform="rotate(90)"/>
+          <!-- The route the rocket flies. It is invisible: the script draws the trails, one from the tip of each fin -->
+          <path class="course" d="M36 648 C36 570 250 590 250 500 C250 420 100 420 100 330 C100 300 124 276 153 276 C182 276 204 300 204 330 C204 360 180 382 150 382 C100 382 40 352 40 280 C40 190 156 242 204 112 L219.6 69.8"/>
+          <path class="trail"/><path class="trail"/>
+          <!-- The sprite points up; turned to face along the course, and placed by its middle, so that is what it pivots on -->
+          <g class="rocket" transform="translate(219.6 69.8) rotate(-69.7)">
+            <image href="images/rocket.png" x="-26" y="-70.25" width="52" height="126.5" transform="rotate(90)"/>
           </g>
         </svg>
       </div>
@@ -227,10 +231,6 @@
           <a class="card" href="https://eelnet.dev" target="_blank" rel="noopener">
             <img src="images/eelnet.jpg" alt="EelNet: P2P connections made stupidly simple" loading="lazy">
             <div class="body"><h3>EelNet</h3><p>Free peer-to-peer networking for multiplayer games.</p><span class="url">eelnet.dev</span></div>
-          </a>
-          <a class="card" href="https://prosocial.design" target="_blank" rel="noopener">
-            <img src="images/prosocial.jpg" alt="Prosocial Design Inc.: technology can bring out the best in us" loading="lazy">
-            <div class="body"><h3>Prosocial Design</h3><p>A design lab for healthier social spaces.</p><span class="url">prosocial.design</span></div>
           </a>
         </div>
         <a class="card wide" href="https://www.museumor.com" target="_blank" rel="noopener" style="margin-top:1.5rem">
@@ -318,7 +318,6 @@
       <div class="wrap">
         <h2>Selected Experience</h2>
         <ol class="cv">
-          <li><div class="when">2026 – now</div><div><h3>Founder <span>· Prosocial Design Inc.</span></h3><p>Founded a company to produce VanChat and other positive social experiments.</p></div></li>
           <li class="same-team"><div class="when">… – 2026</div><div><h3>Sr. Director of Engineering <span>· Sony Interactive Entertainment</span></h3><p>Led a secretive technical team inside an R&amp;D division.</p></div></li>
           <li><div class="when">2019 – …</div><div><h3>Chief Technical Officer <span>· Tangle (absurd:joy)</span></h3><p>Ran engineering for a social co-working SaaS built to scale to millions of users. Built the prototypes that secured seed funding; the team was later acqui-hired by Sony.</p></div></li>
           <li><div class="when">2019</div><div><h3>Chief Executive Officer <span>· Museum of Other Realities</span></h3><p>Set up the studio and guided the 1.0 launch of a multi-user VR gallery for art that can't exist in the physical world.</p></div></li>
@@ -387,24 +386,49 @@
       document.getElementById("email-text").textContent = addr;
     })();
 
-    // The About rocket flies its trail once, the first time it scrolls into view.
-    // Without this script, or with reduced motion, it just sits at the end of the trail.
+    // The About rocket flies its course once, the first time it scrolls into view, leaving a trail from each fin tip.
+    // With reduced motion, it just sits at the end of its trails.
     (function () {
       var svg = document.querySelector(".flight");
-      if (!svg || !("IntersectionObserver" in window)) return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var trail = svg.querySelector(".trail"), rocket = svg.querySelector(".rocket");
-      var parked = rocket.getAttribute("transform");
-      var length = trail.getTotalLength(), duration = 2800;
+      var course = svg.querySelector(".course"), rocket = svg.querySelector(".rocket"), trails = svg.querySelectorAll(".trail");
+      var length = course.getTotalLength(), launch = 45, duration = 2800, step = 3;
+      var FIN_BACK = 54.5, FIN_OUT = 24; // where the sprite's fin tips are: behind its middle, and out to each side
+      var SKID = 90; // how far ahead the nose looks: it turns in early while momentum carries the rocket on. 0 = no skid
+
+      // Which way the course runs at each step, without jumps from 180 to -180 degrees
+      var bearings = [], last = 0;
+      for (var d = 0; d <= length; d += step) {
+        var a = course.getPointAtLength(Math.max(0, d - 1)), b = course.getPointAtLength(Math.min(length, d + 1));
+        var turn = Math.atan2(b.y - a.y, b.x - a.x) - last;
+        bearings.push(last += Math.atan2(Math.sin(turn), Math.cos(turn)));
+      }
+      // The nose points the average way the course runs over the next SKID units
+      var headings = bearings.map(function (_, i) {
+        var next = bearings.slice(i, i + 1 + Math.round(SKID / step));
+        return next.reduce(function (sum, angle) { return sum + angle; }, 0) / next.length;
+      });
+
+      // The rocket's place on the course, and its two fin tips there
+      function pose(distance) {
+        var at = course.getPointAtLength(distance);
+        var i = Math.min(headings.length - 1, Math.floor(distance / step)), next = headings[Math.min(headings.length - 1, i + 1)];
+        var angle = headings[i] + (next - headings[i]) * Math.min(1, distance / step - i), cos = Math.cos(angle), sin = Math.sin(angle);
+        return { at: at, angle: angle * 180 / Math.PI, tips: [-FIN_OUT, FIN_OUT].map(function (out) {
+          return (at.x - FIN_BACK * cos - out * sin).toFixed(1) + " " + (at.y - FIN_BACK * sin + out * cos).toFixed(1);
+        }) };
+      }
+      var points = [[], []];
+      for (d = launch; d < length; d += step) pose(d).tips.forEach(function (tip, side) { points[side].push(tip); });
 
       function fly(distance) {
-        var at = trail.getPointAtLength(distance), ahead = trail.getPointAtLength(Math.min(length, distance + 2));
-        var angle = Math.atan2(ahead.y - at.y, ahead.x - at.x) * 180 / Math.PI;
-        rocket.setAttribute("transform", "translate(" + at.x + " " + at.y + ") rotate(" + angle + ")");
-        trail.style.strokeDashoffset = length - distance;
+        var now = pose(distance);
+        rocket.setAttribute("transform", "translate(" + now.at.x + " " + now.at.y + ") rotate(" + now.angle + ")");
+        trails.forEach(function (trail, side) {
+          trail.setAttribute("d", "M" + points[side].slice(0, Math.ceil((distance - launch) / step)).concat(now.tips[side]).join("L"));
+        });
       }
-      trail.style.strokeDasharray = length;
-      fly(0);
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return fly(length);
+      fly(launch);
 
       // Wait for the page to finish loading, so the rocket's image is there before it takes off.
       if (document.readyState === "complete") watch(); else addEventListener("load", watch);
@@ -413,14 +437,9 @@
         observer.disconnect();
         var start = performance.now();
         requestAnimationFrame(function frame(now) {
-          var t = Math.min(1, (now - start) / duration);
-          if (t < 1) {
-            fly(length * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2));
-            requestAnimationFrame(frame);
-          } else {
-            rocket.setAttribute("transform", parked);
-            trail.style.strokeDasharray = trail.style.strokeDashoffset = "";
-          }
+          var t = Math.min(1, Math.max(0, (now - start) / duration));
+          fly(launch + (length - launch) * (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2));
+          if (t < 1) requestAnimationFrame(frame);
         });
       }, { threshold: 0.1 }).observe(svg); }
     })();
